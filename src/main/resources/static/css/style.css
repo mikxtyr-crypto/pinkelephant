@@ -30,10 +30,6 @@ body {
 h1, h2, h3 { font-family: 'Unbounded', sans-serif; letter-spacing: -1px; }
 
 /* --- АНИМАЦИИ --- */
-@keyframes float {
-    0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(-5px); }
-}
 @keyframes fadeUp {
     from { opacity: 0; transform: translateY(20px); }
     to { opacity: 1; transform: translateY(0); }
@@ -57,32 +53,21 @@ header {
     box-shadow: 0 10px 40px rgba(0,0,0,0.05);
 }
 
-/* --- РОЗОВЫЙ СЛОН В ЛОГОТИПЕ --- */
-header h1 {
-    font-size: 22px;
-    font-weight: 900;
+/* --- ЛОГОТИП --- */
+.logo {
     display: flex;
     align-items: center;
     gap: 12px;
-    cursor: pointer;
+    text-decoration: none;
+    color: var(--text-dark);
+    font-family: 'Unbounded', sans-serif;
+    font-size: 22px;
+    font-weight: 900;
+    transition: transform 0.3s ease;
 }
 
-/* Жестко задаем размеры псевдоэлемента, чтобы он не растягивался */
-header h1::before {
-    content: '';
-    display: block;
-    width: 46px;
-    height: 46px;
-    flex-shrink: 0;
-    border-radius: 12px;
-    background-color: #fff;
-    /* Идеальный розовый слон (SVG) */
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath fill='%23ff2a75' d='M48 22c-2.5-6.5-8.8-11-16-11-9.4 0-17 7.6-17 17v18c0 2.2 1.8 4 4 4h4c2.2 0 4-1.8 4-4v-6h8v6c0 2.2 1.8 4 4 4h4c2.2 0 4-1.8 4-4v-9.2c3.5.8 7-1.4 7-5.3 0-2.5-1.7-4.5-4-5V26c2.2 0 4-1.8 4-4s-1.8-4-4-4c-1.1 0-2.1.5-2.8 1.2-.5-.4-1.1-.8-1.2-1.2z'/%3E%3Ccircle cx='44' cy='18' r='2.5' fill='%23fff'/%3E%3Cpath fill='%23ff9eb5' d='M22 18c-4.4 0-8 3.6-8 8s3.6 8 8 8c1.5 0 3-.4 4-1.2V19.2c-1-.8-2.5-1.2-4-1.2z'/%3E%3C/svg%3E");
-    background-size: 30px;
-    background-repeat: no-repeat;
-    background-position: center;
-    box-shadow: 0 8px 20px -5px rgba(255, 42, 117, 0.4);
-    animation: float 4s ease-in-out infinite;
+.logo:hover {
+    transform: scale(1.02);
 }
 
 /* --- МЕНЮ --- */
@@ -157,7 +142,7 @@ main {
     transform: translateY(-2px);
 }
 
-/* --- БЛОК ПРЕИМУЩЕСТВ (Вместо карусели) --- */
+/* --- БЛОК ПРЕИМУЩЕСТВ --- */
 .features {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
@@ -180,15 +165,6 @@ main {
     border-color: var(--brand-pink);
 }
 
-.feature-icon {
-    font-size: 50px;
-    margin-bottom: 20px;
-    display: inline-block;
-    background: var(--gradient);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-}
-
 .feature-card h3 {
     font-size: 20px;
     margin-bottom: 15px;
@@ -200,7 +176,7 @@ main {
     color: var(--text-light);
 }
 
-/* --- СТИЛИ ДЛЯ КАТАЛОГА (Они не тронуты) --- */
+/* --- СТИЛИ ДЛЯ КАТАЛОГА --- */
 .products { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 30px; }
 
 .product-card {
