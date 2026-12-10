@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><title>Заказы</title><link rel="stylesheet" th:href="@{/css/style.css}"></head>
+<body>
+<header><h1>Админ</h1><nav><a th:href="@{/admin/products}">Товары</a><a th:href="@{/admin/orders}">Заказы</a></nav></header>
+<main>
+    <h2>Заказы</h2>
+    <table style="width:100%; background:#fff;">
+        <tr style="background:#ffe0ec;"><th>ID</th><th>Дата</th><th>Клиент</th><th>Телефон</th><th>Сумма</th></tr>
+        <tr th:each="o : ${orders}"><td th:text="${o.id}"></td><td th:text="${o.createdAt}"></td><td th:text="${o.customerName}"></td><td th:text="${o.phone}"></td><td th:text="${o.total} + ' ₽'"></td></tr>
+    </table>
+</main>
+</body></html>

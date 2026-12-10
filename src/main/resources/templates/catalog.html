@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><title>Каталог</title><link rel="stylesheet" th:href="@{/css/style.css}"></head>
+<body>
+<header><h1>Розовый слон</h1><nav><a th:href="@{/}">Главная</a><a th:href="@{/catalog}">Каталог</a><a th:href="@{/cart}">Корзина</a></nav></header>
+<main>
+    <form method="get" th:action="@{/catalog}" class="filters">
+        <input type="text" name="q" th:value="${q}" placeholder="Поиск...">
+        <select name="categoryId"><option value="">Все категории</option><option th:each="c : ${categories}" th:value="${c.id}" th:text="${c.name}" th:selected="${c.id == selectedCategory}"></option></select>
+        <button type="submit" class="btn">Найти</button>
+    </form>
+    <div class="products">
+        <div class="product-card" th:each="p : ${products}">
+            <img th:src="${p.imageUrl}" alt=""><h3 th:text="${p.name}"></h3><p class="desc" th:text="${p.description}"></p><p class="price" th:text="${p.price} + ' ₽'"></p><a th:href="@{/product/{id}(id=${p.id})}">Подробнее</a>
+        </div>
+    </div>
+</main>
+</body></html>

@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><title>Оформление</title><link rel="stylesheet" th:href="@{/css/style.css}"></head>
+<body>
+<header><h1>Розовый слон</h1><nav><a th:href="@{/}">Главная</a><a th:href="@{/catalog}">Каталог</a><a th:href="@{/cart}">Корзина</a></nav></header>
+<main>
+    <h2>Оформление заказа</h2>
+    <p th:if="${error}" style="color:red;" th:text="${error}"></p>
+    <form th:action="@{/checkout}" method="post" style="background:#fff; padding:20px; max-width:500px; border-radius:8px;">
+        <label>ФИО:<br><input type="text" name="name" style="width:100%; padding:8px; margin:5px 0 15px;"></label>
+        <label>Телефон:<br><input type="text" name="phone" style="width:100%; padding:8px; margin:5px 0 15px;"></label>
+        <label>Адрес:<br><input type="text" name="address" style="width:100%; padding:8px; margin:5px 0 15px;"></label>
+        <p>Итого: <b th:text="${total} + ' ₽'"></b></p>
+        <button type="submit" class="btn">Подтвердить</button>
+    </form>
+</main>
+</body></html>

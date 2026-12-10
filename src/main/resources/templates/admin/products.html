@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><title>Товары</title><link rel="stylesheet" th:href="@{/css/style.css}"></head>
+<body>
+<header><h1>Админ</h1><nav><a th:href="@{/admin/products}">Товары</a><a th:href="@{/admin/orders}">Заказы</a></nav></header>
+<main>
+    <h2>Товары</h2>
+    <a th:href="@{/admin/products/new}" class="btn">Добавить товар</a>
+    <table style="width:100%; margin-top:20px; background:#fff;">
+        <tr style="background:#ffe0ec;"><th>ID</th><th>Название</th><th>Цена</th><th>Остаток</th><th></th></tr>
+        <tr th:each="p : ${products}"><td th:text="${p.id}"></td><td th:text="${p.name}"></td><td th:text="${p.price}"></td><td th:text="${p.stock}"></td><td><form th:action="@{/admin/products/delete}" method="post"><input type="hidden" name="id" th:value="${p.id}"><button type="submit" class="btn">Удалить</button></form></td></tr>
+    </table>
+</main>
+</body></html>
