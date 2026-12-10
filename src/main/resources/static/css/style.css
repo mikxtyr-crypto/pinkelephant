@@ -10,7 +10,6 @@
     --glass-border: rgba(255, 255, 255, 1);
     --gradient: linear-gradient(135deg, #ff2a75 0%, #8a2be2 100%);
     --shadow-main: 0 20px 40px -10px rgba(138, 43, 226, 0.15);
-    --shadow-hover: 0 30px 60px -15px rgba(255, 42, 117, 0.3);
 }
 
 * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -42,17 +41,15 @@ h1, h2, h3 { font-family: 'Unbounded', sans-serif; letter-spacing: -1px; }
     0% { transform: translateX(0); }
     100% { transform: translateX(-50%); }
 }
-/* Плавное парение для 3D игрушек */
 @keyframes toyFloat {
     0%, 100% { transform: translateZ(20px) translateY(0); }
-    50% { transform: translateZ(25px) translateY(-10px); }
+    50% { transform: translateZ(30px) translateY(-10px); }
 }
 
 /* --- ШАПКА --- */
 header {
     background: var(--glass-bg);
     backdrop-filter: blur(20px);
-    -webkit-backdrop-filter: blur(20px);
     padding: 15px 35px;
     display: flex;
     justify-content: space-between;
@@ -73,7 +70,7 @@ header h1 {
     font-weight: 900;
     display: flex;
     align-items: center;
-    gap: 15px;
+    gap: 12px;
     cursor: pointer;
 }
 
@@ -81,12 +78,13 @@ header h1::before {
     content: '';
     display: block;
     flex-shrink: 0;
-    width: 50px;
-    height: 50px;
-    border-radius: 14px;
+    width: 46px;
+    height: 46px;
+    border-radius: 12px;
     background-color: #fff;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath fill='%23ff2a75' d='M48 22c-2.5-6.5-8.8-11-16-11-9.4 0-17 7.6-17 17v18c0 2.2 1.8 4 4 4h4c2.2 0 4-1.8 4-4v-6h8v6c0 2.2 1.8 4 4 4h4c2.2 0 4-1.8 4-4v-9.2c3.5.8 7-1.4 7-5.3 0-2.5-1.7-4.5-4-5V26c2.2 0 4-1.8 4-4s-1.8-4-4-4c-1.1 0-2.1.5-2.8 1.2-.5-.4-1.1-.8-1.2-1.2z'/%3E%3Ccircle cx='44' cy='18' r='2.5' fill='%23fff'/%3E%3Cpath fill='%23ff9eb5' d='M22 18c-4.4 0-8 3.6-8 8s3.6 8 8 8c1.5 0 3-.4 4-1.2V19.2c-1-.8-2.5-1.2-4-1.2z'/%3E%3C/svg%3E");
-    background-size: 36px;
+    /* Идеальный векторный РОЗОВЫЙ СЛОН */
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23ff2a75'%3E%3Cpath d='M18.5 10c0-4.14-3.36-7.5-7.5-7.5S3.5 5.86 3.5 10c0 2.24 1 4.24 2.55 5.61V19c0 1.1.9 2 2 2h9c1.1 0 2-.9 2-2v-3.39c1.55-1.37 2.55-3.37 2.55-5.61zM8 15c-.83 0-1.5-.67-1.5-1.5S7.17 12 8 12s1.5.67 1.5 1.5S8.83 15 8 15zm8 0c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5z'/%3E%3C/svg%3E");
+    background-size: 32px;
     background-repeat: no-repeat;
     background-position: center;
     box-shadow: 0 8px 20px -5px rgba(255, 42, 117, 0.4);
@@ -116,6 +114,7 @@ main {
     margin: 0 auto;
     min-height: 80vh;
     animation: fadeUp 0.8s ease-out;
+    perspective: 1200px;
 }
 
 .hero {
@@ -138,14 +137,33 @@ main {
 }
 .hero p { font-size: 20px; color: var(--text-light); margin-bottom: 40px; }
 
-/* --- 3D КАРУСЕЛЬ --- */
+.btn {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    padding: 16px 32px;
+    background: var(--text-dark);
+    color: #fff;
+    border-radius: 18px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 16px;
+    border: none;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+.btn:hover {
+    background: var(--gradient);
+    transform: translateY(-2px);
+}
+
+/* --- 3D КАРУСЕЛЬ (ЖЕСТКИЙ КОНТРОЛЬ РАЗМЕРОВ) --- */
 .carousel-container {
     width: 100%;
     overflow: hidden;
-    padding: 40px 0;
+    padding: 60px 0;
     margin-bottom: 20px;
-    /* Создаем 3D-пространство */
-    perspective: 1000px; 
+    transform-style: preserve-3d;
 }
 
 .carousel-track {
@@ -154,7 +172,6 @@ main {
     flex-wrap: nowrap;
     width: max-content;
     animation: scrollCarousel 25s linear infinite;
-    /* Сохраняем 3D для дочерних элементов */
     transform-style: preserve-3d; 
 }
 
@@ -167,51 +184,45 @@ main {
     display: flex;
     justify-content: center;
     align-items: center;
-    background: rgba(255, 255, 255, 0.7);
-    backdrop-filter: blur(10px);
+    background: rgba(255, 255, 255, 0.9);
     border-radius: 28px;
     margin: 0 20px;
-    box-shadow: 0 15px 35px rgba(138, 43, 226, 0.15);
+    box-shadow: 0 20px 40px rgba(138, 43, 226, 0.15);
     border: 2px solid #fff;
     transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-    /* Начальный наклон карточки (3D) */
-    transform: rotateY(-15deg) rotateX(5deg);
+    transform: rotateY(-25deg) rotateX(10deg) translateZ(-20px);
     transform-style: preserve-3d;
     cursor: pointer;
 }
 
-/* Игрушка внутри карточки */
-.toy-3d {
-    width: 80px;
-    height: 80px;
-    transition: transform 0.4s ease;
-    /* Вытаскиваем игрушку вперед по оси Z */
-    transform: translateZ(20px);
-    filter: drop-shadow(0 10px 10px rgba(0,0,0,0.15));
+/* ЖЕСТКО ЗАДАЕМ РАЗМЕР ИГРУШКАМ, ЧТОБЫ НЕ РАСТЯГИВАЛИСЬ */
+.carousel-item .toy-svg {
+    width: 70px;
+    height: 70px;
+    display: block;
+    transition: transform 0.5s ease;
+    transform: translateZ(30px);
+    filter: drop-shadow(0 10px 10px rgba(0,0,0,0.1));
     animation: toyFloat 3s ease-in-out infinite;
 }
 
-.carousel-item:nth-child(2n) .toy-3d { animation-delay: 0.5s; }
-.carousel-item:nth-child(3n) .toy-3d { animation-delay: 1s; }
+.carousel-item:nth-child(2n) .toy-svg { animation-delay: 0.5s; }
+.carousel-item:nth-child(3n) .toy-svg { animation-delay: 1s; }
 
-/* Эффект при наведении (карточка поворачивается лицом) */
 .carousel-item:hover {
-    transform: rotateY(0deg) rotateX(0deg) scale(1.15);
+    transform: rotateY(0deg) rotateX(0deg) translateZ(40px) scale(1.1);
     background: #fff;
     border-color: var(--brand-pink);
-    box-shadow: 0 25px 50px rgba(255, 42, 117, 0.3);
+    box-shadow: 0 30px 60px -15px rgba(255, 42, 117, 0.4);
     z-index: 10;
 }
 
-/* При наведении игрушка выпрыгивает еще сильнее */
-.carousel-item:hover .toy-3d {
-    transform: translateZ(50px) scale(1.1);
-    filter: drop-shadow(0 20px 20px rgba(255, 42, 117, 0.3));
+.carousel-item:hover .toy-svg {
+    transform: translateZ(80px) scale(1.1);
 }
 
-/* --- КАТАЛОГ И КАРТОЧКИ --- */
+/* --- ОСТАЛЬНЫЕ СТИЛИ (Для других страниц) --- */
 .products { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 30px; }
-
 .product-card {
     background: #fff;
     border-radius: 32px;
@@ -222,101 +233,24 @@ main {
     transition: all 0.4s ease;
     border: 1px solid #fff;
 }
-
-.product-card:hover { transform: translateY(-10px); box-shadow: var(--shadow-hover); }
-
-.product-card img {
-    width: 100%;
-    height: 200px;
-    object-fit: cover;
-    border-radius: 20px;
-    margin-bottom: 20px;
-}
-
+.product-card:hover { transform: translateY(-10px); box-shadow: 0 30px 60px -15px rgba(255, 42, 117, 0.3); }
+.product-card img { width: 100%; height: 200px; object-fit: cover; border-radius: 20px; margin-bottom: 20px; }
 .product-card h3 { font-size: 20px; font-weight: 700; margin-bottom: 8px; }
 .product-card .desc { font-size: 14px; color: var(--text-light); margin-bottom: 20px; flex-grow: 1; }
-.product-card .price {
-    font-family: 'Unbounded', sans-serif;
-    font-size: 24px;
-    font-weight: 900;
-    background: var(--gradient);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    margin-bottom: 20px;
-}
+.product-card .price { font-family: 'Unbounded', sans-serif; font-size: 24px; font-weight: 900; background: var(--gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 20px; }
+.product-card a { display: inline-flex; justify-content: center; padding: 16px; background: var(--text-dark); color: #fff; border-radius: 18px; text-decoration: none; font-weight: 600; transition: all 0.3s ease; }
+.product-card a:hover { background: var(--gradient); }
 
-/* --- КНОПКИ --- */
-.product-card a, .btn, button[type="submit"] {
-    display: inline-flex;
-    justify-content: center;
-    align-items: center;
-    padding: 16px 28px;
-    background: var(--text-dark);
-    color: #fff;
-    border-radius: 18px;
-    text-decoration: none;
-    font-weight: 600;
-    font-size: 15px;
-    border: none;
-    cursor: pointer;
-    transition: all 0.3s ease;
-}
+.filters { display: flex; gap: 15px; margin-bottom: 40px; background: var(--glass-bg); padding: 15px; border-radius: 24px; box-shadow: var(--shadow-main); border: 1px solid var(--glass-border); }
+.filters input, .filters select { padding: 16px 24px; border: 1px solid #eee; border-radius: 16px; font-size: 16px; flex: 1; outline: none; }
 
-.product-card a:hover, .btn:hover, button[type="submit"]:hover {
-    background: var(--gradient);
-    box-shadow: 0 10px 20px -5px rgba(255, 42, 117, 0.5);
-    transform: translateY(-2px);
-}
-
-/* --- ОСТАЛЬНЫЕ СТИЛИ (Фильтры, Таблицы, Формы) --- */
-.filters {
-    display: flex;
-    gap: 15px;
-    margin-bottom: 40px;
-    background: var(--glass-bg);
-    padding: 15px;
-    border-radius: 24px;
-    box-shadow: var(--shadow-main);
-    border: 1px solid var(--glass-border);
-}
-.filters input, .filters select {
-    padding: 16px 24px;
-    border: 1px solid #eee;
-    border-radius: 16px;
-    font-size: 16px;
-    flex: 1;
-    outline: none;
-}
-table {
-    width: 100%;
-    background: #fff;
-    border-radius: 24px;
-    overflow: hidden;
-    box-shadow: var(--shadow-main);
-    border-collapse: collapse;
-    margin-bottom: 30px;
-}
+table { width: 100%; background: #fff; border-radius: 24px; overflow: hidden; box-shadow: var(--shadow-main); border-collapse: collapse; margin-bottom: 30px; }
 th { background: var(--gradient); color: #fff; padding: 20px; text-align: left; }
 td { padding: 20px; border-bottom: 1px solid #f0e6f5; }
 
-main > form:not(.filters) {
-    background: #fff;
-    padding: 50px;
-    border-radius: 40px;
-    box-shadow: var(--shadow-main);
-    max-width: 550px;
-    margin: 0 auto;
-}
+main > form:not(.filters) { background: #fff; padding: 50px; border-radius: 40px; box-shadow: var(--shadow-main); max-width: 550px; margin: 0 auto; }
 form label { font-weight: 700; display: block; margin-bottom: 10px; }
-form input[type="text"], form input[type="password"], form input[type="number"], form textarea {
-    width: 100%;
-    padding: 18px 20px;
-    margin-bottom: 25px;
-    border: 2px solid #f0e6f5;
-    border-radius: 16px;
-    font-size: 16px;
-    outline: none;
-}
+form input[type="text"], form input[type="password"], form input[type="number"], form textarea { width: 100%; padding: 18px 20px; margin-bottom: 25px; border: 2px solid #f0e6f5; border-radius: 16px; font-size: 16px; outline: none; }
 
 .product-detail { display: flex; gap: 60px; background: #fff; padding: 60px; border-radius: 40px; box-shadow: var(--shadow-main); align-items: center; }
 .product-detail img { width: 100%; max-width: 450px; border-radius: 30px; }
