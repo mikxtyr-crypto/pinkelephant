@@ -46,7 +46,7 @@ h1, h2, h3 { font-family: 'Unbounded', sans-serif; letter-spacing: -1px; }
     to { opacity: 1; transform: translateY(0); }
 }
 
-/* --- ПАРЯЩАЯ ШАПКА (GLASSMORPHISM) --- */
+/* --- ПАРЯЩАЯ ШАПКА --- */
 header {
     background: var(--glass-bg);
     backdrop-filter: blur(20px);
@@ -65,7 +65,7 @@ header {
     box-shadow: 0 10px 40px rgba(0,0,0,0.05);
 }
 
-/* --- ЛОГОТИП С ЧЁТКИМ СЛОНОМ НА ЧИСТОМ CSS (ИЗ ТВОЕГО ФАЙЛА) --- */
+/* --- ЛОГОТИП С РОЗОВЫМ СЛОНОМ --- */
 header h1 {
     font-size: 22px;
     font-weight: 900;
@@ -80,25 +80,15 @@ header h1::before {
     content: '';
     display: block;
     flex-shrink: 0;
-    width: 48px;
-    height: 48px;
-    border-radius: 16px;
-    background:
-        /* Глаз */
-        radial-gradient(circle at 31px 19px, #120d1c 2.2px, transparent 2.5px),
-        /* Большое ухо */
-        radial-gradient(circle at 19px 23px, #ff99c8 7.5px, transparent 8px),
-        /* Голова */
-        radial-gradient(circle at 26px 22px, #ffffff 10.5px, transparent 11px),
-        /* Хобот вверх */
-        radial-gradient(circle at 37px 24px, transparent 4px, #ffffff 4.3px, #ffffff 8.5px, transparent 9px),
-        /* Тело и ноги */
-        linear-gradient(#ffffff, #ffffff) 14px 23px / 17px 14px no-repeat,
-        linear-gradient(#ffffff, #ffffff) 14px 35px / 6px 6px no-repeat,
-        linear-gradient(#ffffff, #ffffff) 25px 35px / 6px 6px no-repeat,
-        /* Градиентный фон значка */
-        linear-gradient(135deg, #ff2a75 0%, #8a2be2 50%, #ff5ca1 100%);
-    box-shadow: 0 10px 20px -5px rgba(255, 42, 117, 0.5);
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    background-color: #fff;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%23ffe6f0'/%3E%3Cpath d='M42 20c-2.5-6.5-8.8-11-16-11-9.4 0-17 7.6-17 17v18c0 2.2 1.8 4 4 4h4c2.2 0 4-1.8 4-4v-6h8v6c0 2.2 1.8 4 4 4h4c2.2 0 4-1.8 4-4v-9.2c3.5.8 7-1.4 7-5.3 0-2.5-1.7-4.5-4-5V26c2.2 0 4-1.8 4-4s-1.8-4-4-4c-1.1 0-2.1.5-2.8 1.2-.5-.4-1.1-.8-1.2-1.2z' fill='%23ff69b4'/%3E%3Ccircle cx='44' cy='18' r='2.5' fill='%23fff'/%3E%3Cpath d='M22 18c-4.4 0-8 3.6-8 8s3.6 8 8 8c1.5 0 3-.4 4-1.2V19.2c-1-.8-2.5-1.2-4-1.2z' fill='%23ff1493'/%3E%3C/svg%3E");
+    background-size: 40px;
+    background-position: center;
+    background-repeat: no-repeat;
+    box-shadow: 0 8px 20px -5px rgba(255, 42, 117, 0.4);
     animation: float 4s ease-in-out infinite;
 }
 
@@ -147,7 +137,7 @@ h2 {
     box-shadow: var(--shadow-main);
     position: relative;
     overflow: hidden;
-    margin-bottom: 50px;
+    margin-bottom: 20px;
     border: 1px solid #fff;
 }
 
@@ -162,6 +152,49 @@ h2 {
     color: var(--text-light);
     margin-bottom: 40px;
     font-weight: 500;
+}
+
+/* --- БЕСКОНЕЧНАЯ КАРУСЕЛЬ --- */
+.carousel-container {
+    width: 100%;
+    overflow: hidden;
+    position: relative;
+    padding: 30px 0;
+    margin-bottom: 40px;
+    mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+    -webkit-mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+}
+
+.carousel-track {
+    display: flex;
+    width: max-content;
+    animation: scrollCarousel 25s linear infinite;
+}
+
+.carousel-track:hover {
+    animation-play-state: paused;
+}
+
+.carousel-track img {
+    width: 180px;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 24px;
+    margin: 0 15px;
+    box-shadow: 0 10px 20px rgba(138, 43, 226, 0.15);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    cursor: grab;
+    background: #fff;
+}
+
+.carousel-track img:hover {
+    transform: scale(1.1) translateY(-5px);
+    box-shadow: 0 15px 30px rgba(255, 42, 117, 0.3);
+}
+
+@keyframes scrollCarousel {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
 }
 
 /* --- БЛОК О МАГАЗИНЕ --- */
@@ -256,7 +289,7 @@ h2 {
     margin-bottom: 20px;
 }
 
-/* --- СУПЕР-КНОПКИ С БЛИКОМ --- */
+/* --- СУПЕР-КНОПКИ --- */
 .product-card a, .btn, button[type="submit"] {
     position: relative;
     overflow: hidden;

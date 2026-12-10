@@ -1,10 +1,53 @@
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org">
-<head><meta charset="UTF-8"><title>Розовый слон</title><link rel="stylesheet" th:href="@{/css/style.css}"></head>
+<head>
+    <meta charset="UTF-8">
+    <title>Розовый слон</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
 <body>
-<header><h1>Розовый слон</h1><nav><a th:href="@{/}">Главная</a><a th:href="@{/catalog}">Каталог</a><a th:href="@{/cart}">Корзина</a></nav></header>
+<header>
+    <h1>Розовый слон</h1>
+    <nav>
+        <a th:href="@{/}">Главная</a>
+        <a th:href="@{/catalog}">Каталог</a>
+        <a th:href="@{/cart}">Корзина</a>
+    </nav>
+</header>
 <main>
-    <section class="hero"><h2>Магазин игрушек «Розовый слон»</h2><p>пос. Куеда. Мягкие игрушки, конструкторы, куклы, машинки, настольные игры.</p><a th:href="@{/catalog}" class="btn">Перейти в каталог</a></section>
-    <section class="about"><h3>О магазине</h3><p>В ассортименте более 200 наименований игрушек.</p><h3>Контакты</h3><p>Адрес: пос. Куеда, ул. Ленина, 10</p><p>Телефон: +7 (342) 000-00-00</p></section>
+    <section class="hero">
+        <h2>Магазин игрушек «Розовый слон»</h2>
+        <p>пос. Куеда. Мягкие игрушки, конструкторы, куклы, машинки, настольные игры.</p>
+        <a th:href="@{/catalog}" class="btn">Перейти в каталог</a>
+    </section>
+
+    <!-- БЕСКОНЕЧНАЯ КАРУСЕЛЬ -->
+    <div class="carousel-container">
+        <div class="carousel-track">
+            <!-- Первый набор картинок -->
+            <img src="https://placehold.co/300x300/ffe6f0/ff69b4?text=🧸+Мишка" alt="Игрушка">
+            <img src="https://placehold.co/300x300/e6e6fa/8a2be2?text=🚗+Машинка" alt="Игрушка">
+            <img src="https://placehold.co/300x300/ffe6f0/ff69b4?text=🪆+Кукла" alt="Игрушка">
+            <img src="https://placehold.co/300x300/e6e6fa/8a2be2?text=🧱+Лего" alt="Игрушка">
+            <img src="https://placehold.co/300x300/ffe6f0/ff69b4?text=🤖+Робот" alt="Игрушка">
+            <img src="https://placehold.co/300x300/e6e6fa/8a2be2?text=🦄+Единорог" alt="Игрушка">
+            
+            <!-- Второй набор (копия для бесшовной прокрутки) -->
+            <img src="https://placehold.co/300x300/ffe6f0/ff69b4?text=🧸+Мишка" alt="Игрушка">
+            <img src="https://placehold.co/300x300/e6e6fa/8a2be2?text=🚗+Машинка" alt="Игрушка">
+            <img src="https://placehold.co/300x300/ffe6f0/ff69b4?text=🪆+Кукла" alt="Игрушка">
+            <img src="https://placehold.co/300x300/e6e6fa/8a2be2?text=🧱+Лего" alt="Игрушка">
+            <img src="https://placehold.co/300x300/ffe6f0/ff69b4?text=🤖+Робот" alt="Игрушка">
+            <img src="https://placehold.co/300x300/e6e6fa/8a2be2?text=🦄+Единорог" alt="Игрушка">
+        </div>
+    </div>
+
+    <section class="about">
+        <h3>О магазине</h3>
+        <h3>Контакты</h3>
+        <p>Адрес: пос. Куеда, ул. Ленина, 10</p>
+        <p>Телефон: +7 (342) 000-00-00</p>
+    </section>
 </main>
-</body></html>
+</body>
+</html>
