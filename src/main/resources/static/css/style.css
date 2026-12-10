@@ -10,6 +10,7 @@
     --glass-border: rgba(255, 255, 255, 1);
     --gradient: linear-gradient(135deg, #ff2a75 0%, #8a2be2 100%);
     --shadow-main: 0 20px 40px -10px rgba(138, 43, 226, 0.15);
+    --shadow-hover: 0 30px 60px -15px rgba(255, 42, 117, 0.3);
 }
 
 * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -31,19 +32,11 @@ h1, h2, h3 { font-family: 'Unbounded', sans-serif; letter-spacing: -1px; }
 /* --- АНИМАЦИИ --- */
 @keyframes float {
     0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(-6px); }
+    50% { transform: translateY(-5px); }
 }
 @keyframes fadeUp {
-    from { opacity: 0; transform: translateY(30px); }
+    from { opacity: 0; transform: translateY(20px); }
     to { opacity: 1; transform: translateY(0); }
-}
-@keyframes scrollCarousel {
-    0% { transform: translateX(0); }
-    100% { transform: translateX(-50%); }
-}
-@keyframes toyFloat {
-    0%, 100% { transform: translateZ(20px) translateY(0); }
-    50% { transform: translateZ(30px) translateY(-10px); }
 }
 
 /* --- ШАПКА --- */
@@ -64,7 +57,7 @@ header {
     box-shadow: 0 10px 40px rgba(0,0,0,0.05);
 }
 
-/* --- ЛОГОТИП С РОЗОВЫМ СЛОНОМ --- */
+/* --- РОЗОВЫЙ СЛОН В ЛОГОТИПЕ --- */
 header h1 {
     font-size: 22px;
     font-weight: 900;
@@ -74,23 +67,25 @@ header h1 {
     cursor: pointer;
 }
 
+/* Жестко задаем размеры псевдоэлемента, чтобы он не растягивался */
 header h1::before {
     content: '';
     display: block;
-    flex-shrink: 0;
     width: 46px;
     height: 46px;
+    flex-shrink: 0;
     border-radius: 12px;
     background-color: #fff;
-    /* Идеальный векторный РОЗОВЫЙ СЛОН */
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23ff2a75'%3E%3Cpath d='M18.5 10c0-4.14-3.36-7.5-7.5-7.5S3.5 5.86 3.5 10c0 2.24 1 4.24 2.55 5.61V19c0 1.1.9 2 2 2h9c1.1 0 2-.9 2-2v-3.39c1.55-1.37 2.55-3.37 2.55-5.61zM8 15c-.83 0-1.5-.67-1.5-1.5S7.17 12 8 12s1.5.67 1.5 1.5S8.83 15 8 15zm8 0c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5z'/%3E%3C/svg%3E");
-    background-size: 32px;
+    /* Идеальный розовый слон (SVG) */
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath fill='%23ff2a75' d='M48 22c-2.5-6.5-8.8-11-16-11-9.4 0-17 7.6-17 17v18c0 2.2 1.8 4 4 4h4c2.2 0 4-1.8 4-4v-6h8v6c0 2.2 1.8 4 4 4h4c2.2 0 4-1.8 4-4v-9.2c3.5.8 7-1.4 7-5.3 0-2.5-1.7-4.5-4-5V26c2.2 0 4-1.8 4-4s-1.8-4-4-4c-1.1 0-2.1.5-2.8 1.2-.5-.4-1.1-.8-1.2-1.2z'/%3E%3Ccircle cx='44' cy='18' r='2.5' fill='%23fff'/%3E%3Cpath fill='%23ff9eb5' d='M22 18c-4.4 0-8 3.6-8 8s3.6 8 8 8c1.5 0 3-.4 4-1.2V19.2c-1-.8-2.5-1.2-4-1.2z'/%3E%3C/svg%3E");
+    background-size: 30px;
     background-repeat: no-repeat;
     background-position: center;
     box-shadow: 0 8px 20px -5px rgba(255, 42, 117, 0.4);
     animation: float 4s ease-in-out infinite;
 }
 
+/* --- МЕНЮ --- */
 nav a {
     color: var(--text-dark);
     text-decoration: none;
@@ -110,13 +105,13 @@ nav a:hover {
 /* --- ОСНОВНОЙ КОНТЕНТ --- */
 main {
     padding: 20px 24px 60px 24px;
-    max-width: 1240px;
+    max-width: 1200px;
     margin: 0 auto;
     min-height: 80vh;
     animation: fadeUp 0.8s ease-out;
-    perspective: 1200px;
 }
 
+/* --- БАННЕР --- */
 .hero {
     background: #fff;
     padding: 80px 40px;
@@ -135,7 +130,11 @@ main {
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
 }
-.hero p { font-size: 20px; color: var(--text-light); margin-bottom: 40px; }
+.hero p { 
+    font-size: 20px; 
+    color: var(--text-light); 
+    margin-bottom: 40px; 
+}
 
 .btn {
     display: inline-flex;
@@ -154,75 +153,56 @@ main {
 }
 .btn:hover {
     background: var(--gradient);
+    box-shadow: 0 10px 20px -5px rgba(255, 42, 117, 0.5);
     transform: translateY(-2px);
 }
 
-/* --- 3D КАРУСЕЛЬ (ЖЕСТКИЙ КОНТРОЛЬ РАЗМЕРОВ) --- */
-.carousel-container {
-    width: 100%;
-    overflow: hidden;
-    padding: 60px 0;
-    margin-bottom: 20px;
-    transform-style: preserve-3d;
+/* --- БЛОК ПРЕИМУЩЕСТВ (Вместо карусели) --- */
+.features {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
 }
 
-.carousel-track {
-    display: flex;
-    flex-direction: row;
-    flex-wrap: nowrap;
-    width: max-content;
-    animation: scrollCarousel 25s linear infinite;
-    transform-style: preserve-3d; 
-}
-
-.carousel-track:hover { animation-play-state: paused; }
-
-.carousel-item {
-    width: 130px;
-    height: 130px;
-    flex-shrink: 0;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    background: rgba(255, 255, 255, 0.9);
-    border-radius: 28px;
-    margin: 0 20px;
-    box-shadow: 0 20px 40px rgba(138, 43, 226, 0.15);
-    border: 2px solid #fff;
-    transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-    transform: rotateY(-25deg) rotateX(10deg) translateZ(-20px);
-    transform-style: preserve-3d;
-    cursor: pointer;
-}
-
-/* ЖЕСТКО ЗАДАЕМ РАЗМЕР ИГРУШКАМ, ЧТОБЫ НЕ РАСТЯГИВАЛИСЬ */
-.carousel-item .toy-svg {
-    width: 70px;
-    height: 70px;
-    display: block;
-    transition: transform 0.5s ease;
-    transform: translateZ(30px);
-    filter: drop-shadow(0 10px 10px rgba(0,0,0,0.1));
-    animation: toyFloat 3s ease-in-out infinite;
-}
-
-.carousel-item:nth-child(2n) .toy-svg { animation-delay: 0.5s; }
-.carousel-item:nth-child(3n) .toy-svg { animation-delay: 1s; }
-
-.carousel-item:hover {
-    transform: rotateY(0deg) rotateX(0deg) translateZ(40px) scale(1.1);
+.feature-card {
     background: #fff;
+    padding: 40px 30px;
+    border-radius: 30px;
+    text-align: center;
+    box-shadow: var(--shadow-main);
+    transition: all 0.4s ease;
+    border: 1px solid #fff;
+}
+
+.feature-card:hover {
+    transform: translateY(-10px);
+    box-shadow: var(--shadow-hover);
     border-color: var(--brand-pink);
-    box-shadow: 0 30px 60px -15px rgba(255, 42, 117, 0.4);
-    z-index: 10;
 }
 
-.carousel-item:hover .toy-svg {
-    transform: translateZ(80px) scale(1.1);
+.feature-icon {
+    font-size: 50px;
+    margin-bottom: 20px;
+    display: inline-block;
+    background: var(--gradient);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
 }
 
-/* --- ОСТАЛЬНЫЕ СТИЛИ (Для других страниц) --- */
+.feature-card h3 {
+    font-size: 20px;
+    margin-bottom: 15px;
+    color: var(--text-dark);
+}
+
+.feature-card p {
+    font-size: 15px;
+    color: var(--text-light);
+}
+
+/* --- СТИЛИ ДЛЯ КАТАЛОГА (Они не тронуты) --- */
 .products { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 30px; }
+
 .product-card {
     background: #fff;
     border-radius: 32px;
@@ -233,25 +213,44 @@ main {
     transition: all 0.4s ease;
     border: 1px solid #fff;
 }
-.product-card:hover { transform: translateY(-10px); box-shadow: 0 30px 60px -15px rgba(255, 42, 117, 0.3); }
+
+.product-card:hover { transform: translateY(-10px); box-shadow: var(--shadow-hover); }
+
 .product-card img { width: 100%; height: 200px; object-fit: cover; border-radius: 20px; margin-bottom: 20px; }
 .product-card h3 { font-size: 20px; font-weight: 700; margin-bottom: 8px; }
 .product-card .desc { font-size: 14px; color: var(--text-light); margin-bottom: 20px; flex-grow: 1; }
-.product-card .price { font-family: 'Unbounded', sans-serif; font-size: 24px; font-weight: 900; background: var(--gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 20px; }
-.product-card a { display: inline-flex; justify-content: center; padding: 16px; background: var(--text-dark); color: #fff; border-radius: 18px; text-decoration: none; font-weight: 600; transition: all 0.3s ease; }
+.product-card .price {
+    font-family: 'Unbounded', sans-serif;
+    font-size: 24px;
+    font-weight: 900;
+    background: var(--gradient);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 20px;
+}
+
+.product-card a {
+    display: inline-flex;
+    justify-content: center;
+    padding: 16px;
+    background: var(--text-dark);
+    color: #fff;
+    border-radius: 18px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
 .product-card a:hover { background: var(--gradient); }
 
+/* Остальное (фильтры, таблицы, формы) */
 .filters { display: flex; gap: 15px; margin-bottom: 40px; background: var(--glass-bg); padding: 15px; border-radius: 24px; box-shadow: var(--shadow-main); border: 1px solid var(--glass-border); }
 .filters input, .filters select { padding: 16px 24px; border: 1px solid #eee; border-radius: 16px; font-size: 16px; flex: 1; outline: none; }
-
 table { width: 100%; background: #fff; border-radius: 24px; overflow: hidden; box-shadow: var(--shadow-main); border-collapse: collapse; margin-bottom: 30px; }
 th { background: var(--gradient); color: #fff; padding: 20px; text-align: left; }
 td { padding: 20px; border-bottom: 1px solid #f0e6f5; }
-
 main > form:not(.filters) { background: #fff; padding: 50px; border-radius: 40px; box-shadow: var(--shadow-main); max-width: 550px; margin: 0 auto; }
 form label { font-weight: 700; display: block; margin-bottom: 10px; }
 form input[type="text"], form input[type="password"], form input[type="number"], form textarea { width: 100%; padding: 18px 20px; margin-bottom: 25px; border: 2px solid #f0e6f5; border-radius: 16px; font-size: 16px; outline: none; }
-
 .product-detail { display: flex; gap: 60px; background: #fff; padding: 60px; border-radius: 40px; box-shadow: var(--shadow-main); align-items: center; }
 .product-detail img { width: 100%; max-width: 450px; border-radius: 30px; }
 .product-detail h2 { font-size: 42px; margin-bottom: 20px; }
@@ -260,6 +259,7 @@ form input[type="text"], form input[type="password"], form input[type="number"],
 @media (max-width: 768px) {
     header { flex-direction: column; border-radius: 30px; padding: 20px; }
     nav { margin-top: 20px; flex-wrap: wrap; justify-content: center; gap: 10px; }
+    .hero { padding: 40px 20px; }
     .hero h2 { font-size: 36px; }
     .product-detail { flex-direction: column; padding: 30px; }
     .filters { flex-direction: column; }
