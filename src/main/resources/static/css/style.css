@@ -38,7 +38,7 @@ h1, h2, h3 { font-family: 'Unbounded', sans-serif; letter-spacing: -1px; }
 header {
     background: var(--glass-bg);
     backdrop-filter: blur(20px);
-    padding: 15px 35px;
+    padding: 10px 35px;
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -52,33 +52,22 @@ header {
     box-shadow: 0 10px 40px rgba(0,0,0,0.05);
 }
 
-/* --- ЛОГОТИП --- */
-.logo-link {
-    display: flex !important;
-    align-items: center !important;
-    gap: 12px !important;
+/* --- ЛОГОТИП КАРТИНКОЙ --- */
+.logo {
+    display: flex;
+    align-items: center;
     text-decoration: none !important;
-    color: #120d1c !important;
-    font-family: 'Unbounded', sans-serif !important;
-    font-size: 22px !important;
-    font-weight: 900 !important;
 }
 
-.my-logo-icon {
-    width: 46px !important;
-    height: 46px !important;
-    background: #fff !important;
-    border-radius: 12px !important;
-    display: flex !important;
-    justify-content: center !important;
-    align-items: center !important;
-    box-shadow: 0 4px 15px rgba(255, 42, 117, 0.2) !important;
-    border: 1px solid #ffe6f0 !important;
+.logo img {
+    height: 45px;
+    width: auto;
+    object-fit: contain;
+    transition: transform 0.3s ease;
 }
 
-.my-logo-icon svg {
-    width: 28px !important;
-    height: 28px !important;
+.logo:hover img {
+    transform: scale(1.05);
 }
 
 /* --- МЕНЮ --- */
