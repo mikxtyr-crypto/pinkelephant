@@ -27,7 +27,6 @@
 </header>
 
 <main>
-    <!-- Фильтры и поиск -->
     <form method="get" th:action="@{/catalog}" class="filters">
         <input type="text" name="q" th:value="${q}" placeholder="Поиск по названию...">
         <select name="categoryId">
@@ -40,7 +39,6 @@
         <button type="submit" class="btn" style="padding: 16px 30px;">Найти</button>
     </form>
 
-    <!-- Сетка товаров -->
     <div class="products">
         <div class="product-card" th:each="p : ${products}">
             <img th:src="${p.imageUrl}" alt="">
