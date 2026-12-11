@@ -7,37 +7,28 @@
 </head>
 <body>
 <header>
-    <a th:href="@{/}" class="logo">
-        <img src="/images/logo.png" alt="Розовый слон">
-    </a>
+    <a th:href="@{/}" class="logo-div"></a>
     <nav>
         <a th:href="@{/}">Главная</a>
         <a th:href="@{/catalog}">Каталог</a>
         <a th:href="@{/cart}">Корзина</a>
     </nav>
 </header>
-
 <main>
     <h2>Корзина</h2>
     <p th:if="${#lists.isEmpty(items)}">Корзина пуста.</p>
-    <table th:if="${!#lists.isEmpty(items)}" style="width:100%; border-collapse: collapse; background:#fff;">
+    <table th:if="${!#lists.isEmpty(items)}">
         <thead>
-        <tr style="background:#ffe0ec;">
-            <th style="padding:10px; text-align:left;">Товар</th>
-            <th>Цена</th>
-            <th>Кол-во</th>
-            <th>Сумма</th>
-            <th></th>
-        </tr>
+        <tr><th>Товар</th><th>Цена</th><th>Кол-во</th><th>Сумма</th><th></th></tr>
         </thead>
         <tbody>
         <tr th:each="item : ${items}">
-            <td style="padding:10px;" th:text="${item.product.name}"></td>
-            <td style="text-align:center;" th:text="${item.product.price} + ' ₽'"></td>
-            <td style="text-align:center;" th:text="${item.quantity}"></td>
-            <td style="text-align:center;" th:text="${item.subtotal} + ' ₽'"></td>
-            <td style="text-align:center;">
-                <form th:action="@{/cart/remove}" method="post">
+            <td th:text="${item.product.name}"></td>
+            <td th:text="${item.product.price} + ' ₽'"></td>
+            <td th:text="${item.quantity}"></td>
+            <td th:text="${item.subtotal} + ' ₽'"></td>
+            <td>
+                <form th:action="@{/cart/remove}" method="post" style="margin: 0;">
                     <input type="hidden" name="productId" th:value="${item.product.id}">
                     <button type="submit" class="btn" style="padding: 8px 16px;">Удалить</button>
                 </form>
@@ -45,9 +36,7 @@
         </tr>
         </tbody>
     </table>
-    <p style="font-size:20px; margin-top:20px;" th:if="${!#lists.isEmpty(items)}">
-        Итого: <b th:text="${total} + ' ₽'"></b>
-    </p>
+    <p style="font-size:20px; margin-top:20px;" th:if="${!#lists.isEmpty(items)}">Итого: <b th:text="${total} + ' ₽'"></b></p>
     <a th:if="${!#lists.isEmpty(items)}" th:href="@{/checkout}" class="btn" style="margin-top:15px; display:inline-block;">Оформить заказ</a>
 </main>
 </body>

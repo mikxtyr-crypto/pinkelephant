@@ -7,16 +7,13 @@
 </head>
 <body>
 <header>
-    <a th:href="@{/}" class="logo">
-        <img src="/images/logo.png" alt="Розовый слон">
-    </a>
+    <a th:href="@{/}" class="logo-div"></a>
     <nav>
         <a th:href="@{/}">Главная</a>
         <a th:href="@{/catalog}">Каталог</a>
         <a th:href="@{/cart}">Корзина</a>
     </nav>
 </header>
-
 <main>
     <div class="product-detail">
         <img th:src="${product.imageUrl}" alt="">
@@ -25,10 +22,10 @@
             <p th:text="${product.description}"></p>
             <p class="price" th:text="${product.price} + ' ₽'"></p>
             <p th:text="'В наличии: ' + ${product.stock} + ' шт.'"></p>
-            <form th:action="@{/cart/add}" method="post">
+            <form th:action="@{/cart/add}" method="post" style="box-shadow: none; padding: 0; max-width: 100%;">
                 <input type="hidden" name="productId" th:value="${product.id}">
-                <label>Количество: <input type="number" name="quantity" value="1" min="1"></label>
-                <button type="submit" class="btn">В корзину</button>
+                <label>Количество: <input type="number" name="quantity" value="1" min="1" style="width: 80px; padding: 8px;"></label>
+                <button type="submit" class="btn" style="margin-top: 10px;">В корзину</button>
             </form>
         </div>
     </div>

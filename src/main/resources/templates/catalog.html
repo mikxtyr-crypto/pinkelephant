@@ -7,16 +7,13 @@
 </head>
 <body>
 <header>
-    <a th:href="@{/}" class="logo">
-        <img src="/images/logo.png" alt="Розовый слон">
-    </a>
+    <a th:href="@{/}" class="logo-div"></a>
     <nav>
         <a th:href="@{/}">Главная</a>
         <a th:href="@{/catalog}">Каталог</a>
         <a th:href="@{/cart}">Корзина</a>
     </nav>
 </header>
-
 <main>
     <form method="get" th:action="@{/catalog}" class="filters">
         <input type="text" name="q" th:value="${q}" placeholder="Поиск по названию...">
@@ -26,7 +23,6 @@
         </select>
         <button type="submit" class="btn" style="padding: 16px 30px;">Найти</button>
     </form>
-
     <div class="products">
         <div class="product-card" th:each="p : ${products}">
             <img th:src="${p.imageUrl}" alt="">

@@ -7,26 +7,20 @@
 </head>
 <body>
 <header>
-    <a th:href="@{/}" class="logo">
-        <img src="/images/logo.png" alt="Розовый слон">
-    </a>
+    <a th:href="@{/}" class="logo-div"></a>
     <nav>
         <a th:href="@{/}">Главная</a>
         <a th:href="@{/catalog}">Каталог</a>
         <a th:href="@{/cart}">Корзина</a>
     </nav>
 </header>
-
 <main>
     <h2 style="text-align: center;">Оформление заказа</h2>
     <p th:if="${error}" style="color:red; text-align: center; margin-bottom: 20px;" th:text="${error}"></p>
     <form th:action="@{/checkout}" method="post">
-        <label>ФИО:</label>
-        <input type="text" name="name" required>
-        <label>Телефон:</label>
-        <input type="text" name="phone" required>
-        <label>Адрес:</label>
-        <input type="text" name="address" required>
+        <label>ФИО:</label><input type="text" name="name" required>
+        <label>Телефон:</label><input type="text" name="phone" required>
+        <label>Адрес:</label><input type="text" name="address" required>
         <p style="margin-bottom: 20px;">Итого: <b th:text="${total} + ' ₽'"></b></p>
         <button type="submit" class="btn" style="width: 100%;">Подтвердить заказ</button>
     </form>

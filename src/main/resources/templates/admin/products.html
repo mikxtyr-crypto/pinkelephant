@@ -7,9 +7,7 @@
 </head>
 <body>
 <header>
-    <a th:href="@{/}" class="logo">
-        <img src="/images/logo.png" alt="Розовый слон">
-    </a>
+    <a th:href="@{/}" class="logo-div"></a>
     <nav>
         <a th:href="@{/}">На сайт</a>
         <a th:href="@{/admin/products}">Товары</a>
@@ -23,13 +21,7 @@
     </div>
     <table>
         <thead>
-        <tr>
-            <th>ID</th>
-            <th>Название</th>
-            <th>Цена</th>
-            <th>Остаток</th>
-            <th>Действия</th>
-        </tr>
+        <tr><th>ID</th><th>Название</th><th>Цена</th><th>Остаток</th><th>Действия</th></tr>
         </thead>
         <tbody>
         <tr th:each="p : ${products}">

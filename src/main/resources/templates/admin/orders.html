@@ -7,9 +7,7 @@
 </head>
 <body>
 <header>
-    <a th:href="@{/}" class="logo">
-        <img src="/images/logo.png" alt="Розовый слон">
-    </a>
+    <a th:href="@{/}" class="logo-div"></a>
     <nav>
         <a th:href="@{/}">На сайт</a>
         <a th:href="@{/admin/products}">Товары</a>
@@ -20,13 +18,7 @@
     <h2 style="margin-bottom: 30px;">Заказы</h2>
     <table>
         <thead>
-        <tr>
-            <th>ID</th>
-            <th>Дата</th>
-            <th>Клиент</th>
-            <th>Телефон</th>
-            <th>Сумма</th>
-        </tr>
+        <tr><th>ID</th><th>Дата</th><th>Клиент</th><th>Телефон</th><th>Сумма</th></tr>
         </thead>
         <tbody>
         <tr th:each="o : ${orders}">
