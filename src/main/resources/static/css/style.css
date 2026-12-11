@@ -34,11 +34,10 @@ h1, h2, h3 { font-family: 'Unbounded', sans-serif; letter-spacing: -1px; }
     to { opacity: 1; transform: translateY(0); }
 }
 
-/* --- ШАПКА --- */
 header {
     background: var(--glass-bg);
     backdrop-filter: blur(20px);
-    padding: 10px 35px;
+    padding: 15px 35px;
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -52,25 +51,10 @@ header {
     box-shadow: 0 10px 40px rgba(0,0,0,0.05);
 }
 
-/* --- ЛОГОТИП КАРТИНКОЙ --- */
-.logo {
-    display: flex;
-    align-items: center;
-    text-decoration: none !important;
-}
+.logo { display: flex; align-items: center; text-decoration: none !important; }
+.logo img { height: 90px; max-height: 90px; width: auto; object-fit: contain; transition: transform 0.3s ease; }
+.logo:hover img { transform: scale(1.05); }
 
-.logo img {
-    height: 45px;
-    width: auto;
-    object-fit: contain;
-    transition: transform 0.3s ease;
-}
-
-.logo:hover img {
-    transform: scale(1.05);
-}
-
-/* --- МЕНЮ --- */
 nav a {
     color: var(--text-dark);
     text-decoration: none;
@@ -87,7 +71,6 @@ nav a:hover {
     transform: translateY(-2px);
 }
 
-/* --- ОСНОВНОЙ КОНТЕНТ --- */
 main {
     padding: 20px 24px 60px 24px;
     max-width: 1200px;
@@ -96,7 +79,6 @@ main {
     animation: fadeUp 0.8s ease-out;
 }
 
-/* --- БАННЕР --- */
 .hero {
     background: #fff;
     padding: 80px 40px;
@@ -107,99 +89,33 @@ main {
     border: 1px solid #fff;
 }
 
-.hero h2 { 
-    font-size: 54px; 
-    line-height: 1.1; 
-    margin-bottom: 20px; 
-    background: var(--gradient);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-}
+.hero h2 { font-size: 54px; line-height: 1.1; margin-bottom: 20px; background: var(--gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
 .hero p { font-size: 20px; color: var(--text-light); margin-bottom: 40px; }
 
 .btn {
-    display: inline-flex;
-    justify-content: center;
-    align-items: center;
-    padding: 16px 32px;
-    background: var(--text-dark);
-    color: #fff;
-    border-radius: 18px;
-    text-decoration: none;
-    font-weight: 600;
-    font-size: 16px;
-    border: none;
-    cursor: pointer;
-    transition: all 0.3s ease;
+    display: inline-flex; justify-content: center; align-items: center;
+    padding: 16px 32px; background: var(--text-dark); color: #fff;
+    border-radius: 18px; text-decoration: none; font-weight: 600; font-size: 16px;
+    border: none; cursor: pointer; transition: all 0.3s ease;
 }
-.btn:hover {
-    background: var(--gradient);
-    box-shadow: 0 10px 20px -5px rgba(255, 42, 117, 0.5);
-    transform: translateY(-2px);
-}
+.btn:hover { background: var(--gradient); box-shadow: 0 10px 20px -5px rgba(255, 42, 117, 0.5); transform: translateY(-2px); }
 
-/* --- ПРЕИМУЩЕСТВА --- */
-.features {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-    gap: 30px;
-}
-.feature-card {
-    background: #fff;
-    padding: 40px 30px;
-    border-radius: 30px;
-    text-align: center;
-    box-shadow: var(--shadow-main);
-    transition: all 0.4s ease;
-    border: 1px solid #fff;
-}
-.feature-card:hover {
-    transform: translateY(-10px);
-    box-shadow: var(--shadow-hover);
-    border-color: var(--brand-pink);
-}
+.features { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; }
+.feature-card { background: #fff; padding: 40px 30px; border-radius: 30px; text-align: center; box-shadow: var(--shadow-main); transition: all 0.4s ease; border: 1px solid #fff; }
+.feature-card:hover { transform: translateY(-10px); box-shadow: var(--shadow-hover); border-color: var(--brand-pink); }
 .feature-card h3 { font-size: 20px; margin-bottom: 15px; color: var(--text-dark); }
 .feature-card p { font-size: 15px; color: var(--text-light); }
 
-/* --- КАТАЛОГ --- */
 .products { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 30px; }
-.product-card {
-    background: #fff;
-    border-radius: 32px;
-    padding: 24px;
-    box-shadow: var(--shadow-main);
-    display: flex;
-    flex-direction: column;
-    transition: all 0.4s ease;
-    border: 1px solid #fff;
-}
+.product-card { background: #fff; border-radius: 32px; padding: 24px; box-shadow: var(--shadow-main); display: flex; flex-direction: column; transition: all 0.4s ease; border: 1px solid #fff; }
 .product-card:hover { transform: translateY(-10px); box-shadow: var(--shadow-hover); }
 .product-card img { width: 100%; height: 200px; object-fit: cover; border-radius: 20px; margin-bottom: 20px; }
 .product-card h3 { font-size: 20px; font-weight: 700; margin-bottom: 8px; }
 .product-card .desc { font-size: 14px; color: var(--text-light); margin-bottom: 20px; flex-grow: 1; }
-.product-card .price {
-    font-family: 'Unbounded', sans-serif;
-    font-size: 24px;
-    font-weight: 900;
-    background: var(--gradient);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    margin-bottom: 20px;
-}
-.product-card a {
-    display: inline-flex;
-    justify-content: center;
-    padding: 16px;
-    background: var(--text-dark);
-    color: #fff;
-    border-radius: 18px;
-    text-decoration: none;
-    font-weight: 600;
-    transition: all 0.3s ease;
-}
+.product-card .price { font-family: 'Unbounded', sans-serif; font-size: 24px; font-weight: 900; background: var(--gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 20px; }
+.product-card a { display: inline-flex; justify-content: center; padding: 16px; background: var(--text-dark); color: #fff; border-radius: 18px; text-decoration: none; font-weight: 600; transition: all 0.3s ease; }
 .product-card a:hover { background: var(--gradient); }
 
-/* --- ФИЛЬТРЫ, ТАБЛИЦЫ, ФОРМЫ --- */
 .filters { display: flex; gap: 15px; margin-bottom: 40px; background: var(--glass-bg); padding: 15px; border-radius: 24px; box-shadow: var(--shadow-main); border: 1px solid var(--glass-border); }
 .filters input, .filters select { padding: 16px 24px; border: 1px solid #eee; border-radius: 16px; font-size: 16px; flex: 1; outline: none; }
 table { width: 100%; background: #fff; border-radius: 24px; overflow: hidden; box-shadow: var(--shadow-main); border-collapse: collapse; margin-bottom: 30px; }
