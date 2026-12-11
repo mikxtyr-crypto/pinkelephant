@@ -6,14 +6,14 @@
     <link rel="stylesheet" th:href="@{/css/style.css}">
 </head>
 <body>
-<header>
-    <a th:href="@{/}" class="logo">
-        <img src="/images/logo.png" alt="Розовый слон">
+<header style="display: flex; justify-content: space-between; align-items: center; background: rgba(255, 255, 255, 0.85); backdrop-filter: blur(20px); padding: 10px 35px; position: sticky; top: 20px; z-index: 1000; max-width: 1200px; margin: 20px auto; border-radius: 50px; border: 1px solid #fff; box-shadow: 0 10px 40px rgba(0,0,0,0.05);">
+    <a th:href="@{/}" style="display: flex; align-items: center; text-decoration: none;">
+        <img src="/images/logo.png" alt="Розовый слон" style="height: 50px; max-height: 50px; width: auto; object-fit: contain;">
     </a>
     <nav>
-        <a th:href="@{/}">Главная</a>
-        <a th:href="@{/catalog}">Каталог</a>
-        <a th:href="@{/cart}">Корзина</a>
+        <a th:href="@{/}" style="color: #120d1c; text-decoration: none; font-weight: 600; padding: 10px 20px; border-radius: 30px;">Главная</a>
+        <a th:href="@{/catalog}" style="color: #120d1c; text-decoration: none; font-weight: 600; padding: 10px 20px; border-radius: 30px;">Каталог</a>
+        <a th:href="@{/cart}" style="color: #120d1c; text-decoration: none; font-weight: 600; padding: 10px 20px; border-radius: 30px;">Корзина</a>
     </nav>
 </header>
 
