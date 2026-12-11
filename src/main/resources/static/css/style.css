@@ -18,7 +18,7 @@ body {
 }
 
 header {
-    background: var(--glass-bg); backdrop-filter: blur(20px); padding: 10px 35px;
+    background: var(--glass-bg); backdrop-filter: blur(20px); padding: 15px 35px;
     display: flex; justify-content: space-between; align-items: center;
     position: sticky; top: 20px; z-index: 1000; max-width: 1200px;
     margin: 20px auto; border-radius: 50px; border: 1px solid #fff;
