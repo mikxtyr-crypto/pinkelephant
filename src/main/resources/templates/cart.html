@@ -7,7 +7,14 @@
 </head>
 <body>
 <header>
-    <a th:href="@{/}" class="logo-div"></a>
+    <a th:href="@{/}" style="display: flex; align-items: center; gap: 12px; text-decoration: none;">
+        <svg width="50" height="50" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M48 22c-2.5-6.5-8.8-11-16-11-9.4 0-17 7.6-17 17v18c0 2.2 1.8 4 4 4h4c2.2 0 4-1.8 4-4v-6h8v6c0 2.2 1.8 4 4 4h4c2.2 0 4-1.8 4-4v-9.2c3.5.8 7-1.4 7-5.3 0-2.5-1.7-4.5-4-5V26c2.2 0 4-1.8 4-4s-1.8-4-4-4c-1.1 0-2.1.5-2.8 1.2-.5-.4-1.1-.8-1.2-1.2z" fill="#ff2a75"/>
+            <circle cx="44" cy="18" r="2.5" fill="#ffffff"/>
+            <path d="M22 18c-4.4 0-8 3.6-8 8s3.6 8 8 8c1.5 0 3-.4 4-1.2V19.2c-1-.8-2.5-1.2-4-1.2z" fill="#ff9eb5"/>
+        </svg>
+        <span style="font-family: 'Unbounded', sans-serif; font-size: 24px; font-weight: 900; color: #120d1c; letter-spacing: -1px;">Розовый слон</span>
+    </a>
     <nav>
         <a th:href="@{/}">Главная</a>
         <a th:href="@{/catalog}">Каталог</a>
@@ -15,7 +22,7 @@
     </nav>
 </header>
 <main>
-    <h2>Корзина</h2>
+    <h2 style="font-family: 'Unbounded'; margin-bottom: 20px;">Корзина</h2>
     <p th:if="${#lists.isEmpty(items)}">Корзина пуста.</p>
     <table th:if="${!#lists.isEmpty(items)}">
         <thead>
